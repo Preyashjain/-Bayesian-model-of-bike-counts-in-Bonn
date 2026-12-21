@@ -1,5 +1,14 @@
-# Checks data/processed/bike_daily.csv. Stops with an error if anything is wrong.
-# The strongest checks compare our sums with totals the city calculated itself.
+# ============================================================================
+#  03 · Check the data
+# ----------------------------------------------------------------------------
+#  What     Stops with an error if anything is wrong. The strongest checks compare our
+#           sums with totals the city calculated itself.
+#  Input    data/processed/*, data/raw/counts_*.csv
+#  Output   a list of passed checks, ending in "All checks passed."
+#  Run      Rscript R/03_check_data.R
+# ============================================================================
+
+if (!file.exists("ABDA.Rproj")) stop("Run this script from the project folder (the one with ABDA.Rproj).", call. = FALSE)
 
 suppressPackageStartupMessages({
   library(readr); library(dplyr); library(tidyr); library(stringr); library(lubridate)

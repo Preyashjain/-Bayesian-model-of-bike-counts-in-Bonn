@@ -1,5 +1,13 @@
-# Figures that describe the data (no models). Output: figures/*.png
-# Run from the project folder: Rscript R/04_figures.R
+# ============================================================================
+#  04 · Figures
+# ----------------------------------------------------------------------------
+#  What     Describes the data (no models yet).
+#  Input    data/processed/*
+#  Output   figures/*.png
+#  Run      Rscript R/04_figures.R
+# ============================================================================
+
+if (!file.exists("ABDA.Rproj")) stop("Run this script from the project folder (the one with ABDA.Rproj).", call. = FALSE)
 
 suppressPackageStartupMessages({ library(readr); library(dplyr); library(ggplot2) })
 d <- read_csv("data/processed/bike_daily.csv", show_col_types = FALSE) |>
@@ -18,6 +26,7 @@ theme_set(
           plot.background = element_rect(fill = "white", colour = NA))
 )
 credit <- "Counts: Bundesstadt Bonn, CC0."
+dir.create("figures", showWarnings = FALSE)
 
 # 1. What we have for each station and day
 groups <- c(ok = "Usable count", zero = "Zero", "no data" = "No data",

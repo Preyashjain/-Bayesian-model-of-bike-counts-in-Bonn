@@ -1,5 +1,14 @@
-# Downloads the raw data into data/raw. Files that are already there are kept,
-# so the project still works if a source goes offline (the city's map service did).
+# ============================================================================
+#  01 · Download
+# ----------------------------------------------------------------------------
+#  What     Fetches the raw data. Files already in data/raw are kept, so the project
+#           still works if a source goes offline (the city's map service did).
+#  Input    the internet
+#  Output   data/raw/*
+#  Run      Rscript R/01_download.R
+# ============================================================================
+
+if (!file.exists("ABDA.Rproj")) stop("Run this script from the project folder (the one with ABDA.Rproj).", call. = FALSE)
 
 raw <- "data/raw"
 dir.create(raw, recursive = TRUE, showWarnings = FALSE)

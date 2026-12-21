@@ -1,7 +1,13 @@
-# Turns the raw files into one table: one row per station and day.
-#   Input:  data/raw/*, data/external/calendar.csv
-#   Output: data/processed/bike_daily.csv, data/processed/stations.csv
-# Run from the project folder: Rscript R/02_build_data.R
+# ============================================================================
+#  02 · Build the analysis table
+# ----------------------------------------------------------------------------
+#  What     Turns the raw files into one table: one row per station and day.
+#  Input    data/raw/*, data/external/calendar.csv
+#  Output   data/processed/bike_daily.csv, data/processed/stations.csv
+#  Run      Rscript R/02_build_data.R
+# ============================================================================
+
+if (!file.exists("ABDA.Rproj")) stop("Run this script from the project folder (the one with ABDA.Rproj).", call. = FALSE)
 
 suppressPackageStartupMessages({
   library(readr); library(dplyr); library(tidyr); library(stringr); library(lubridate)
@@ -10,13 +16,16 @@ suppressPackageStartupMessages({
 # 1. Bike counts -------------------------------------------------------------
 
 # "1. Jan. 2024 00:00" -> 2024-01-01. Only the 2024 file writes dates like this.
-german_months <- c(Jan = 1, Feb = 2, "M\u00e4rz" = 3, Apr = 4, Mai = 5, Juni = 6, Juli = 7,
+# Months are matched on their first three letters with umlauts removed ("März" -> "Mar"),
+# so this also works on computers whose R session is not in UTF-8.
+german_months <- c(Jan = 1, Feb = 2, Mar = 3, Apr = 4, Mai = 5, Jun = 6, Jul = 7,
                    Aug = 8, Sep = 9, Okt = 10, Nov = 11, Dez = 12)
 parse_day <- function(x, year) {
   if (year == 2022) return(ymd(str_sub(x, 1, 10)))
   if (year != 2024) return(dmy(str_sub(x, 1, 10)))
   p <- str_match(x, "^(\\d+)\\. ([^ .]+)\\.? (\\d{4}) ")
-  make_date(as.integer(p[, 4]), german_months[p[, 3]], as.integer(p[, 2]))
+  month <- str_sub(stringi::stri_trans_general(p[, 3], "Latin-ASCII"), 1, 3)
+  make_date(as.integer(p[, 4]), german_months[month], as.integer(p[, 2]))
 }
 
 read_counts <- function(year) {
