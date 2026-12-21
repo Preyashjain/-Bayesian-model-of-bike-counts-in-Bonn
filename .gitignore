@@ -1,0 +1,9 @@
+.DS_Store
+.Rproj.user/
+.Rhistory
+.RData
+*.part
+Rplots.pdf
+
+# Fitted models are large and can be recreated
+models/
