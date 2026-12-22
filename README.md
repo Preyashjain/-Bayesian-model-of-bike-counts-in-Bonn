@@ -1,4 +1,4 @@
-<h1 align="center">🚲 Bike counts in Bonn: a Bayesian model</h1>
+<h1 align="center">🚲 Bike counts in Bonn: a Bayesian model.</h1>
 
 <p align="center">
   <img src="https://img.shields.io/badge/R-%E2%89%A5%204.1-276DC3?style=flat-square&logo=r&logoColor=white" alt="R 4.1 or newer">
